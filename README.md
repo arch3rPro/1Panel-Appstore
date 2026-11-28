@@ -683,6 +683,18 @@ docker run -d --name=nginx -p 80:80 nginx:latest
 <kbd>1.0.4</kbd> • [官网链接](https://github.com/TencentCloud/TencentDB-Agent-Memory)
 
 </td>
+<td width="33%" align="center">
+
+<a href="./apps/aihot/README.md">
+<img src="./apps/aihot/logo.png" width="60" height="60" alt="MyHOT 模板图标">
+<br><b>AIHOT</b>
+</a>
+
+📰 行业热点聚合与 AI 日报网站框架，使用自建镜像
+
+<kbd>latest</kbd> • [官网链接](https://github.com/KKKKhazix/AIHOT)
+
+</td>
 </tr>
 </table>
 

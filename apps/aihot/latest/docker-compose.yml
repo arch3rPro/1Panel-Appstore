@@ -1,0 +1,111 @@
+x-backend: &backend
+  image: vuldocker/aihot:latest
+  restart: always
+  env_file:
+    - ./data/backend.env
+  environment: &backend-env
+    NODE_ENV: production
+    DATABASE_URL: "postgres://aihot:${POSTGRES_PASSWORD}@db:5432/aihot"
+    AIHOT_DATA_DIR: /data
+    API_BASE_URL: http://api:3001
+    SITE_URL: ${SITE_URL}
+    ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    SESSION_SECRET: ${SESSION_SECRET}
+    IMG_PROXY_SIGN_SECRET: ${IMG_PROXY_SIGN_SECRET}
+    LLM_BASE_URL: ${LLM_BASE_URL}
+    LLM_API_KEY: ${LLM_API_KEY}
+    LLM_MODEL: ${LLM_MODEL}
+    LLM_EXTRA_JSON: ${LLM_EXTRA_JSON:-}
+    TRUST_PROXY: ${TRUST_PROXY:-false}
+    COLLECT_ENABLED: ${COLLECT_ENABLED:-false}
+    MODEL_CALLS_ENABLED: ${MODEL_CALLS_ENABLED:-false}
+    INGEST_RATE_LIMIT: "10"
+  volumes:
+    - ./data/storage:/data
+  networks:
+    - backend
+  labels:
+    createdBy: "Apps"
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: ${CONTAINER_NAME}-db
+    restart: always
+    environment:
+      POSTGRES_USER: aihot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: aihot
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aihot -d aihot"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks:
+      - backend
+    labels:
+      createdBy: "Apps"
+
+  setup:
+    <<: *backend
+    container_name: ${CONTAINER_NAME}-setup
+    restart: "no"
+    command: ["sh", "-c", "node scripts/migrate.ts && node scripts/seed.ts"]
+    depends_on:
+      db:
+        condition: service_healthy
+    labels:
+      createdBy: "Apps"
+      skipStatusCheck: "true"
+
+  api:
+    <<: *backend
+    container_name: ${CONTAINER_NAME}-api
+    command: ["node", "apps/api/src/main.ts"]
+    environment:
+      <<: *backend-env
+      API_HOST: 0.0.0.0
+      API_PORT: "3001"
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+  worker:
+    <<: *backend
+    container_name: ${CONTAINER_NAME}-worker
+    command: ["node", "apps/worker/src/main.ts"]
+    stop_grace_period: 515s
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+  web:
+    image: vuldocker/aihot:latest
+    container_name: ${CONTAINER_NAME}
+    restart: always
+    command: ["node", "apps/web/server.ts"]
+    environment:
+      NODE_ENV: production
+      API_BASE_URL: http://api:3001
+      SITE_URL: ${SITE_URL}
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+      WEB_HOST: 0.0.0.0
+      WEB_PORT: "3000"
+    ports:
+      - "${PANEL_APP_PORT_HTTP}:3000"
+    depends_on:
+      api:
+        condition: service_started
+    networks:
+      - backend
+      - 1panel-network
+    labels:
+      createdBy: "Apps"
+
+networks:
+  backend:
+    driver: bridge
+  1panel-network:
+    external: true

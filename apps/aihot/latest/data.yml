@@ -1,0 +1,117 @@
+additionalProperties:
+  formFields:
+    - default: 3000
+      edit: true
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: Web Port
+      labelZh: Web 端口
+      required: true
+      rule: paramPort
+      type: number
+    - default: ""
+      edit: true
+      envKey: SITE_URL
+      labelEn: Public Site URL
+      labelZh: 网站访问地址（含 http 或 https）
+      required: true
+      type: text
+    - default: ""
+      edit: true
+      envKey: ADMIN_PASSWORD
+      labelEn: Admin Password (at least 12 characters)
+      labelZh: 管理员密码（至少 12 位）
+      random: true
+      required: true
+      rule: paramComplexity
+      type: password
+    - default: ""
+      edit: false
+      envKey: POSTGRES_PASSWORD
+      labelEn: Database Password (letters and digits only)
+      labelZh: 数据库密码（仅限字母和数字，安装后保留）
+      random: true
+      required: true
+      rule: paramComplexity
+      type: password
+    - default: ""
+      edit: false
+      envKey: SESSION_SECRET
+      labelEn: Session Secret (keep across upgrades)
+      labelZh: 会话签名密钥（安装后保留）
+      random: true
+      required: true
+      rule: paramComplexity
+      type: password
+    - default: ""
+      edit: false
+      envKey: IMG_PROXY_SIGN_SECRET
+      labelEn: Image Proxy Secret (keep across upgrades)
+      labelZh: 图片代理签名密钥（安装后保留）
+      random: true
+      required: true
+      rule: paramComplexity
+      type: password
+    - default: https://api.deepseek.com/v1
+      edit: true
+      envKey: LLM_BASE_URL
+      labelEn: OpenAI-compatible API Base URL
+      labelZh: OpenAI 兼容模型接口地址
+      required: true
+      type: text
+    - default: ""
+      edit: true
+      envKey: LLM_MODEL
+      labelEn: Model Name
+      labelZh: 模型名称（填写服务商实际模型 ID）
+      required: true
+      type: text
+    - default: ""
+      edit: true
+      envKey: LLM_API_KEY
+      labelEn: Model API Key
+      labelZh: 模型 API Key
+      required: true
+      type: password
+    - default: ""
+      edit: true
+      envKey: LLM_EXTRA_JSON
+      labelEn: Extra Model Parameters (JSON, optional)
+      labelZh: 模型额外参数（JSON，选填）
+      required: false
+      type: text
+    - default: "false"
+      edit: true
+      envKey: TRUST_PROXY
+      labelEn: Trust Reverse Proxy
+      labelZh: 信任反向代理（使用 OpenResty 时开启）
+      required: true
+      type: select
+      values:
+        - label: "false"
+          value: "false"
+        - label: "true"
+          value: "true"
+    - default: "false"
+      edit: true
+      envKey: COLLECT_ENABLED
+      labelEn: Enable Source Collection
+      labelZh: 开启信源采集
+      required: true
+      type: select
+      values:
+        - label: "false"
+          value: "false"
+        - label: "true"
+          value: "true"
+    - default: "false"
+      edit: true
+      envKey: MODEL_CALLS_ENABLED
+      labelEn: Enable Paid Model Calls
+      labelZh: 开启模型调用（产生模型费用）
+      required: true
+      type: select
+      values:
+        - label: "false"
+          value: "false"
+        - label: "true"
+          value: "true"

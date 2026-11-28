@@ -1,0 +1,23 @@
+name: AIHOT
+tags:
+  - AI / 大模型
+  - 建站
+title: 行业热点聚合与 AI 日报网站框架
+description: 基于 AIHOT 开源引擎构建的行业资讯站，支持信源采集、AI 精选、事件聚簇与日报
+additionalProperties:
+  key: aihot
+  name: AIHOT
+  tags:
+    - AI
+    - Website
+  shortDescZh: 行业热点聚合与 AI 日报网站框架，使用自建镜像
+  shortDescEn: Industry news aggregation and AI digest framework with a community-built image
+  type: website
+  crossVersionUpdate: false
+  limit: 0
+  recommend: 0
+  website: https://github.com/KKKKhazix/AIHOT
+  github: https://github.com/KKKKhazix/AIHOT
+  document: https://github.com/KKKKhazix/AIHOT/blob/main/docs/deploy.md
+  architectures:
+    - amd64
