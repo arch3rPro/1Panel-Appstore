@@ -1478,7 +1478,7 @@ AI驱动的开源代码知识库与文档协作平台，支持多模型、多数
 
 📱 类AirDrop工具，支持网络文件、文本共享
 
-<kbd>1.11.2</kbd> • [官网链接](https://github.com/schlagmichdoch/PairDrop)
+<kbd>1.11.3</kbd> • [官网链接](https://github.com/schlagmichdoch/PairDrop)
 
 </td>
 </tr>
