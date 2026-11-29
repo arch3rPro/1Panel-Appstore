@@ -1,6 +1,6 @@
 services:
   resilio-sync:
-    image: linuxserver/resilio-sync:3.1.2.1076-1-ls267
+    image: linuxserver/resilio-sync:3.1.2.1076-1-ls268
     container_name: ${CONTAINER_NAME}
     restart: always
     networks:
