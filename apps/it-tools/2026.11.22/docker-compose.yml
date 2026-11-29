@@ -1,6 +1,6 @@
 services:
   it-tools:
-    image: sharevb/it-tools:2026.10.25
+    image: sharevb/it-tools:2026.11.22
     container_name: ${CONTAINER_NAME}
     restart: always
     networks:
