@@ -1,0 +1,27 @@
+name: WeChat MP Tools
+tags:
+  - 实用工具
+  - RSS
+title: 微信公众号文章下载与 RSS 订阅服务
+description: 微信公众号抓取、离线归档与 RSS 订阅服务端。支持批量与增量采集、HTML/Markdown/PDF 导出、多账号轮换与风控自愈，多级风控退避与 SQLite/MySQL 双数据库。
+additionalProperties:
+  key: wechat-mp-tools
+  name: WeChat MP Tools
+  tags:
+    - Tool
+    - RSS
+  shortDescZh: 微信公众号抓取与 RSS 订阅服务端，支持批量采集、多格式导出与多账号轮换
+  shortDescEn: WeChat Official Account scraper and RSS server with batch fetch, multi-format export and account rotation
+  description:
+    zh: WeChat MP Tools 的公众号 + RSS 服务端形态。提供公众号扫码登录与关注列表管理、批量与一键增量采集、离线 HTML / Markdown / PDF 导出、标准 RSS 2.0 订阅（单号与聚合 Feed）、多账号轮换与负载均衡、全局请求节流与频控自愈，默认内置 SQLite，也可切换到 MySQL。本包使用自查镜像构建的精简版（入口 app_mp.py），不含抖音 / 快手 / 小红书 / B 站 / 转码模块与 Chromium。
+    en: The Official Account and RSS server build of WeChat MP Tools. It provides QR-code login and follow-list management, batch and incremental fetching, offline HTML/Markdown/PDF export, standard RSS 2.0 feeds per account or aggregated, multi-account rotation with load balancing, global request throttling and rate-limit self-healing, with SQLite by default and optional MySQL. This package uses the trimmed image built from the upstream source (entry app_mp.py) without the Douyin, Kuaishou, Xiaohongshu, Bilibili or transcoding modules and without Chromium.
+  type: website
+  crossVersionUpdate: true
+  limit: 0
+  recommend: 0
+  website: https://github.com/x554960766/wechat-mp-tools
+  github: https://github.com/x554960766/wechat-mp-tools
+  document: https://github.com/x554960766/wechat-mp-tools/blob/main/README.md
+  memoryRequired: 1024
+  architectures:
+    - amd64

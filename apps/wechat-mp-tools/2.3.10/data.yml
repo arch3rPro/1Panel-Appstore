@@ -1,0 +1,97 @@
+additionalProperties:
+  formFields:
+    - default: 5200
+      edit: true
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: Web port
+      labelZh: Web 端口
+      required: true
+      rule: paramPort
+      type: number
+    - default: ""
+      edit: true
+      envKey: ADMIN_PASSWORD
+      labelEn: Admin password
+      labelZh: 管理后台密码
+      labelEnHelp: Optional. Protects the web admin UI with HTTP Basic auth. RSS feeds are unaffected and use RSS_TOKEN instead. Set this if the service is reachable from outside your LAN.
+      labelZhHelp: 可选。为 Web 管理后台启用 HTTP Basic 认证，RSS 订阅不受影响、由 RSS_TOKEN 单独保护。服务可被局域网外访问时建议设置。
+      required: false
+      rule: paramCommon
+      type: password
+    - default: ""
+      edit: true
+      envKey: RSS_TOKEN
+      labelEn: RSS token
+      labelZh: RSS 访问令牌
+      labelEnHelp: Optional. When set, subscribers must append ?token=<value> to the feed URL. Leave empty to allow anonymous reads.
+      labelZhHelp: 可选。设置后订阅链接需附加 ?token=<值>。留空则允许匿名读取。
+      required: false
+      rule: paramCommon
+      type: password
+    - default: ""
+      edit: true
+      envKey: RSS_BASE_URL
+      labelEn: Public RSS base URL
+      labelZh: RSS 对外地址
+      labelEnHelp: Optional. Used for feed links, images and exports when behind a reverse proxy, e.g. https://rss.example.com. Leave empty to derive it from the request.
+      labelZhHelp: 可选。反向代理场景下用于生成订阅链接、图片与导出内容，例如 https://rss.example.com。留空则由请求头推导。
+      required: false
+      rule: paramExtUrl
+      type: text
+    - default: sqlite
+      edit: true
+      envKey: DB_TYPE
+      labelEn: Database type
+      labelZh: 数据库类型
+      labelEnHelp: sqlite stores everything in ./data/wechat_tools.db and needs no extra service. mysql requires the host, port, credentials and database below.
+      labelZhHelp: sqlite 将全部数据存放在 ./data/wechat_tools.db，无需额外服务；mysql 需填写下面的地址、端口、账号与库名。
+      required: true
+      rule: paramCommon
+      type: select
+      values:
+        - label: SQLite
+          value: sqlite
+        - label: MySQL
+          value: mysql
+    - default: ""
+      edit: true
+      envKey: DB_HOST
+      labelEn: MySQL host
+      labelZh: MySQL 地址
+      labelEnHelp: Only used when the database type is mysql.
+      labelZhHelp: 仅在选择 mysql 时使用。
+      required: false
+      rule: paramCommon
+      type: text
+    - default: 3306
+      edit: true
+      envKey: DB_PORT
+      labelEn: MySQL port
+      labelZh: MySQL 端口
+      required: false
+      rule: paramPort
+      type: number
+    - default: root
+      edit: true
+      envKey: DB_USER
+      labelEn: MySQL user
+      labelZh: MySQL 用户名
+      required: false
+      rule: paramCommon
+      type: text
+    - default: ""
+      edit: true
+      envKey: DB_PASSWORD
+      labelEn: MySQL password
+      labelZh: MySQL 密码
+      required: false
+      rule: paramCommon
+      type: password
+    - default: wechat_tools
+      edit: true
+      envKey: DB_NAME
+      labelEn: MySQL database name
+      labelZh: MySQL 数据库名
+      required: false
+      rule: paramCommon
+      type: text
