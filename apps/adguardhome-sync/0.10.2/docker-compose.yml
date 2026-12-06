@@ -12,7 +12,7 @@ services:
       - PUID=1000
       - PGID=1000
       - TZ=Asia/Shanghai
-    image: linuxserver/adguardhome-sync:0.10.1
+    image: linuxserver/adguardhome-sync:0.10.2
     labels:
       createdBy: Apps
 networks:
