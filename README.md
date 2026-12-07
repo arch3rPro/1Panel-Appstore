@@ -838,7 +838,7 @@ docker run -d --name=nginx -p 80:80 nginx:latest
 
 🚀 免费的GPT-4和其他大语言模型API接口
 
-<kbd>9.2.0-armv7</kbd> • [官网链接](https://github.com/xtekky/gpt4free)
+<kbd>9.2.2-sandbox-desktop</kbd> • [官网链接](https://github.com/xtekky/gpt4free)
 
 </td>
 <td width="33%" align="center">
