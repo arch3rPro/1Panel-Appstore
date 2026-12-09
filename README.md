@@ -1796,7 +1796,7 @@ AI驱动的开源代码知识库与文档协作平台，支持多模型、多数
 
 🤖 把 issue 指派给 AI Agent 的自托管协作工作台
 
-<kbd>0.14.2</kbd> • [官网链接](https://github.com/multica-ai/multica)
+<kbd>0.14.3</kbd> • [官网链接](https://github.com/multica-ai/multica)
 
 </td>
 </tr>
