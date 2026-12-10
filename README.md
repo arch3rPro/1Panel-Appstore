@@ -61,19 +61,16 @@ echo "应用商店数据已更新"
 
 ```
 skills/
-├── SKILL.md              # 1Panel App Builder 技能定义
-├── README.md             # 使用文档
-├── templates/            # 配置模板
-│   ├── data.yml.tpl      # 应用元数据模板
-│   └── docker-compose.yml.tpl # 编排文件模板
-├── scripts/              # 工具脚本
-│   ├── generate-app.sh   # 主生成脚本
-│   ├── download-icon.sh  # 图标下载工具
-│   └── validate-app.sh   # 配置验证工具
-├── references/           # 参考示例
-│   └── 1panel-examples.md
-└── examples/             # 使用示例
-    └── example-usage.md
+├── README.md                 # Skill 索引与安装方式
+└── 1panel-app-builder/
+    ├── SKILL.md              # 技能定义
+    ├── README.md             # 使用文档
+    ├── scripts/              # 生成应用、下载图标、校验应用
+    ├── templates/            # 配置模板
+    ├── references/           # 打包参考
+    ├── examples/             # 使用示例
+    ├── evals/                # 技能使用场景
+    └── tests/                # 脚本测试
 ```
 
 #### 💡 使用示例

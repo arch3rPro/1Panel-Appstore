@@ -10,7 +10,7 @@ Top-level files:
 
 - `data.yaml`: app store metadata and category/tag definitions.
 - `apps/<app-key>/`: one app package per directory.
-- `skills/`: app-generation guidance, templates, and helper scripts.
+- `skills/`: independently installable skills. `1panel-app-builder/` packages local apps.
 - `update/`: update-detection and README-version sync scripts.
 
 ## App Package Layout
@@ -53,17 +53,18 @@ directory should use the pinned image tag.
 
 ## App Creation Workflow
 
-Before adding or changing app packages, read `skills/SKILL.md`. It documents
+Before adding or changing app packages, read `skills/1panel-app-builder/SKILL.md`. It documents
 the expected 1Panel packaging workflow, metadata fields, compose conversion
 rules, README shape, and icon lookup order.
 
 Useful helper scripts:
 
 ```bash
-cd /root/github/1Panel-Appstore/skills
-./scripts/generate-app.sh <github-url-or-compose-or-docker-run>
-./scripts/download-icon.sh <app-name> <output-path> 200
-./scripts/validate-app.sh ../apps/<app-key>
+# From the repository root
+builder=./skills/1panel-app-builder
+"$builder/scripts/generate-app.sh" <github-url-or-compose-or-docker-run>
+"$builder/scripts/download-icon.sh" <app-name> <output-path> 200
+"$builder/scripts/validate-app.sh" ./apps/<app-key>
 ```
 
 The generator is a starting point. Review and adjust generated metadata,
@@ -75,8 +76,7 @@ considering the app complete.
 For a changed app, run:
 
 ```bash
-cd /root/github/1Panel-Appstore
-./skills/scripts/validate-app.sh ./apps/<app-key>
+./skills/1panel-app-builder/scripts/validate-app.sh ./apps/<app-key>
 ```
 
 For YAML or Compose edits, also inspect the affected files directly. The

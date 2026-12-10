@@ -57,11 +57,12 @@ yq_read() {
 
 find_version_dirs() {
   local app_dir="$1"
-  find "$app_dir" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | while IFS= read -r dir; do
+  local dir
+  while IFS= read -r -d '' dir; do
     if [[ -f "$dir/data.yml" || -f "$dir/docker-compose.yml" ]]; then
-      echo "$dir"
+      printf '%s\0' "$dir"
     fi
-  done
+  done < <(find "$app_dir" -mindepth 1 -maxdepth 1 -type d -print0)
 }
 
 # 检查目录结构
@@ -86,16 +87,9 @@ check_directory_structure() {
   fi
 
   # 查找版本目录
-  local version_dirs
-  version_dirs=$(find_version_dirs "$app_dir" || echo "")
-
-  if [[ -z "$version_dirs" ]]; then
-    log_error "未找到版本目录（需包含 data.yml 或 docker-compose.yml）"
-    return 0
-  fi
-
-  # 检查每个版本目录
-  for version_dir in $version_dirs; do
+  local version_dir found_version=false
+  while IFS= read -r -d '' version_dir; do
+    found_version=true
     log_info "检查版本目录: $(basename "$version_dir")"
 
     if [[ ! -f "$version_dir/data.yml" ]]; then
@@ -105,7 +99,10 @@ check_directory_structure() {
     if [[ ! -f "$version_dir/docker-compose.yml" ]]; then
       log_error "版本目录缺少 docker-compose.yml: $version_dir"
     fi
-  done
+  done < <(find_version_dirs "$app_dir")
+  if [[ "$found_version" == false ]]; then
+    log_error "未找到版本目录（需包含 data.yml 或 docker-compose.yml）"
+  fi
 }
 
 # 验证顶层 data.yml
@@ -412,15 +409,13 @@ main() {
   validate_logo_file "$app_dir/logo.png"
 
   # 查找并验证版本目录
-  local version_dirs
-  version_dirs=$(find_version_dirs "$app_dir" || echo "")
-
-  for version_dir in $version_dirs; do
+  local version_dir
+  while IFS= read -r -d '' version_dir; do
     validate_version_data_yml "$version_dir/data.yml"
     validate_docker_compose "$version_dir/docker-compose.yml"
     validate_port_variables "$version_dir/data.yml" "$version_dir/docker-compose.yml"
     validate_image_tags "$version_dir" "$version_dir/docker-compose.yml"
-  done
+  done < <(find_version_dirs "$app_dir")
 
   # 输出结果
   echo ""

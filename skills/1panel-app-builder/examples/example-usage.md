@@ -3,22 +3,23 @@
 ## 从本地 compose 生成草稿
 
 ```bash
-cd /root/github/1Panel-Appstore/skills
+# 在自己的工作目录运行。以下采用 Pi 默认的 Skill 安装位置。
+builder="$HOME/.pi/agent/skills/1panel-app-builder"
 
-./scripts/generate-app.sh \
+"$builder/scripts/generate-app.sh" \
   --app-key demo-app \
   --name DemoApp \
   --service web \
   --version 1.25.3 \
   --icon-mode skip \
-  --output ../apps \
+  --output ./apps \
   /tmp/demo-compose.yml
 ```
 
 生成结构：
 
 ```text
-../apps/demo-app/
+./apps/demo-app/
 ├── data.yml
 ├── README.md
 ├── README_en.md
@@ -35,7 +36,7 @@ cd /root/github/1Panel-Appstore/skills
 ## docker run 输入
 
 ```bash
-./scripts/generate-app.sh \
+"$builder/scripts/generate-app.sh" \
   --app-key nginx-demo \
   --name NginxDemo \
   --version 1.25.3 \
@@ -54,7 +55,7 @@ cd /root/github/1Panel-Appstore/skills
 ## GitHub 输入
 
 ```bash
-./scripts/generate-app.sh \
+"$builder/scripts/generate-app.sh" \
   --app-key github-demo \
   --name GitHubDemo \
   --service web \
@@ -69,10 +70,10 @@ cd /root/github/1Panel-Appstore/skills
 
 ```bash
 # 只使用缓存，不访问网络
-./scripts/download-icon.sh --mode cache-only nginx ../apps/nginx-demo/logo.png
+"$builder/scripts/download-icon.sh" --mode cache-only nginx ./apps/nginx-demo/logo.png
 
 # 已知准确图标 URL 时强制下载，失败则退出非零
-./scripts/download-icon.sh --mode required --url https://example.com/nginx.png nginx ../apps/nginx-demo/logo.png
+"$builder/scripts/download-icon.sh" --mode required --url https://example.com/nginx.png nginx ./apps/nginx-demo/logo.png
 ```
 
 脚本不会创建占位图。找不到真实图标时，应保留缺失状态并在交付说明中指出。
@@ -80,9 +81,9 @@ cd /root/github/1Panel-Appstore/skills
 ## 验证
 
 ```bash
-./scripts/generate-app.sh --check-deps
-./scripts/validate-app.sh ../apps/demo-app
-./tests/run_all.sh
+"$builder/scripts/generate-app.sh" --check-deps
+"$builder/scripts/validate-app.sh" ./apps/demo-app
+"$builder/tests/run_all.sh"
 ```
 
 `validate-app.sh` 负责结构和常见规则检查；仍需要人工检查 README、分类标签、架构支持、默认端口和多服务依赖是否合理。

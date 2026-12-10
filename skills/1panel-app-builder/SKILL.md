@@ -5,7 +5,7 @@ description: Use when packaging Docker deployments as 1Panel local app store app
 
 # 1Panel App Builder
 
-Build or review 1Panel local app store packages from Docker deployments.
+Build or review 1Panel local app store packages from Docker deployments. Locate bundled tools and references relative to this `SKILL.md`. Run tools from the user's workspace so relative input and output paths resolve there.
 
 ## When To Use
 
@@ -14,7 +14,7 @@ Use this skill when the user asks to:
 - Add or package a 1Panel local app store app.
 - Convert a GitHub project, `docker-compose.yml`, or `docker run` command into `apps/<app-key>/`.
 - Fix 1Panel app metadata, port variables, compose files, README files, icons, or version directories.
-- Validate an app package before commit.
+- Validate an app package before delivery.
 
 For detailed real app examples, read `references/1panel-examples.md` only when needed.
 
@@ -44,14 +44,15 @@ Some apps also include `latest/`. When both `latest/` and a concrete version exi
    - Lowercase, hyphenated, directory-safe.
    - `additionalProperties.key` must match the directory name.
 3. Generate or edit app files.
+   - Use the requested output parent with `--output`, or default to `./apps` in the user's workspace. Report the resulting `<output>/<app-key>` path.
    - Prefer `latest/` plus a concrete version when a concrete image tag is known.
    - Preserve source volumes and environment unless they conflict with 1Panel conventions.
 4. Resolve a real icon.
    - Do not create placeholders.
    - Use `--icon-mode skip` for drafts, `cache-only` for offline work, and `required` when an icon is mandatory.
 5. Validate before delivery.
-   - Run `skills/scripts/validate-app.sh ./apps/<app-key>`.
-   - For Skill script changes, run `skills/tests/run_all.sh`.
+   - Run the bundled `scripts/validate-app.sh` with the generated app directory as its argument.
+   - For Skill script changes, run the bundled `tests/run_all.sh`.
 
 ## 1Panel Rules
 
@@ -61,7 +62,7 @@ Some apps also include `latest/`. When both `latest/` and a concrete version exi
 - Port mappings should use `PANEL_APP_PORT_*` variables defined in the version `data.yml`.
 - Persistent mounts should prefer relative `./data/...` paths.
 - Add `labels: createdBy: "Apps"`.
-- Keep metadata tags aligned with top-level `data.yaml`.
+- Use the destination store's tags when it provides a `data.yaml`. For a standalone package, consult the tag table in `references/1panel-examples.md`.
 
 Preferred port variables:
 
@@ -81,12 +82,12 @@ PANEL_APP_PORT_SYNC
 
 ## Scripts
 
-Run from `/root/github/1Panel-Appstore/skills` unless noted.
+In the examples, `builder` is the absolute directory containing the loaded `SKILL.md`. Set it from the skill location supplied by the client. Keep the user's workspace as the working directory.
 
 Generate a draft:
 
 ```bash
-./scripts/generate-app.sh --app-key my-app --name MyApp --version 1.2.3 --icon-mode skip ./docker-compose.yml
+"$builder/scripts/generate-app.sh" --app-key my-app --name MyApp --version 1.2.3 --icon-mode skip ./docker-compose.yml
 ```
 
 Useful generation options:
@@ -107,20 +108,20 @@ Useful generation options:
 Download an icon:
 
 ```bash
-./scripts/download-icon.sh --mode cache-only redis ./logo.png
-./scripts/download-icon.sh --mode required --url https://example.com/logo.png myapp ./logo.png
+"$builder/scripts/download-icon.sh" --mode cache-only redis ./logo.png
+"$builder/scripts/download-icon.sh" --mode required --url https://example.com/logo.png myapp ./logo.png
 ```
 
 Validate an app:
 
 ```bash
-./scripts/validate-app.sh ../apps/<app-key>
+"$builder/scripts/validate-app.sh" ./apps/<app-key>
 ```
 
 Validate Skill tooling:
 
 ```bash
-./tests/run_all.sh
+"$builder/tests/run_all.sh"
 ```
 
 ## Icon Policy
@@ -128,7 +129,7 @@ Validate Skill tooling:
 Icon lookup order:
 
 1. Known explicit URL (`--icon-url`).
-2. Local cache under `skills/.cache/icons`.
+2. Local cache under `.cache/icons` in the skill directory.
 3. Dashboard Icons.
 4. Simple Icons.
 5. selfh.st Icons.
@@ -139,7 +140,7 @@ Missing icons are acceptable for drafts only. For final app delivery, leave `log
 
 Before considering an app ready:
 
-- Run `./scripts/validate-app.sh ../apps/<app-key>`.
+- Run the bundled validator on the actual generated package directory, including when `--output` was supplied.
 - Confirm `latest/` uses `:latest`.
 - Confirm concrete version directories use matching image tags or document the exception.
 - Confirm every compose `PANEL_APP_PORT_*` variable exists in the version `data.yml`.

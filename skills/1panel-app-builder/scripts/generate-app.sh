@@ -1065,7 +1065,7 @@ main() {
   echo "  2. 补充完善应用描述和标签"
   echo "  3. 替换 logo.png 为合适的应用图标"
   echo "  4. 测试 docker-compose.yml"
-  echo "  5. 提交到应用商店仓库"
+  echo "  5. 校验应用包：${OUTPUT_BASE}/${APP_KEY}"
 }
 
 # 执行主函数

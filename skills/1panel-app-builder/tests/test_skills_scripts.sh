@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../scripts" && pwd)"
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 
@@ -49,7 +49,7 @@ test_generate_app_reports_missing_dependencies() {
   local fake_path="$TMP_DIR/fake-path"
   make_fake_path_without "$fake_path"
 
-  if PATH="$fake_path" /usr/bin/bash "$ROOT_DIR/skills/scripts/generate-app.sh" --check-deps >/tmp/generate_missing_deps.out 2>&1; then
+  if PATH="$fake_path" /usr/bin/bash "$SCRIPT_DIR/generate-app.sh" --check-deps >/tmp/generate_missing_deps.out 2>&1; then
     fail "dependency check should fail when yq/jq/curl are missing"
   fi
   assert_contains /tmp/generate_missing_deps.out "缺少依赖"
@@ -61,7 +61,7 @@ test_generate_app_reports_missing_dependencies() {
 test_download_icon_skip_mode_does_not_create_logo() {
   local out="$TMP_DIR/skip/logo.png"
 
-  bash "$ROOT_DIR/skills/scripts/download-icon.sh" --mode skip demo-app "$out" >/tmp/download_icon_skip.out
+  bash "$SCRIPT_DIR/download-icon.sh" --mode skip demo-app "$out" >/tmp/download_icon_skip.out
 
   assert_not_file "$out"
   assert_contains /tmp/download_icon_skip.out "跳过图标下载"
@@ -73,7 +73,7 @@ test_download_icon_cache_only_uses_cached_logo() {
   mkdir -p "$cache_dir"
   printf 'cached-logo' > "$cache_dir/demo-app.png"
 
-  bash "$ROOT_DIR/skills/scripts/download-icon.sh" --mode cache-only --cache-dir "$cache_dir" demo-app "$out" >/tmp/download_icon_cache.out
+  bash "$SCRIPT_DIR/download-icon.sh" --mode cache-only --cache-dir "$cache_dir" demo-app "$out" >/tmp/download_icon_cache.out
 
   assert_file "$out"
   cmp "$cache_dir/demo-app.png" "$out" || fail "cached logo was not copied"
@@ -90,7 +90,7 @@ services:
       - "18080:80"
 YAML
 
-  bash "$ROOT_DIR/skills/scripts/generate-app.sh" \
+  bash "$SCRIPT_DIR/generate-app.sh" \
     --app-key demo-app \
     --name DemoApp \
     --version 1.25.3 \
@@ -122,7 +122,7 @@ services:
       - DEMO_FLAG=true
 YAML
 
-  bash "$ROOT_DIR/skills/scripts/generate-app.sh" \
+  bash "$SCRIPT_DIR/generate-app.sh" \
     --app-key demo-preserve \
     --name DemoPreserve \
     --version 1.25.3 \
@@ -152,7 +152,7 @@ services:
       - WEB_MODE=prod
 YAML
 
-  bash "$ROOT_DIR/skills/scripts/generate-app.sh" \
+  bash "$SCRIPT_DIR/generate-app.sh" \
     --service web \
     --app-key demo-service \
     --name DemoService \
@@ -191,7 +191,7 @@ YAML
 
   GITHUB_API_BASE_URL="file://${fixture}/api/repos" \
   GITHUB_RAW_BASE_URL="file://${fixture}/raw" \
-    bash "$ROOT_DIR/skills/scripts/generate-app.sh" \
+    bash "$SCRIPT_DIR/generate-app.sh" \
       --app-key github-demo \
       --version 1.25.3 \
       --output "$output" \
@@ -225,7 +225,7 @@ MD
 
   GITHUB_API_BASE_URL="file://${fixture}/api/repos" \
   GITHUB_RAW_BASE_URL="file://${fixture}/raw" \
-    bash "$ROOT_DIR/skills/scripts/generate-app.sh" \
+    bash "$SCRIPT_DIR/generate-app.sh" \
       --app-key github-readme-demo \
       --version 1.25.3 \
       --output "$output" \
@@ -240,7 +240,7 @@ MD
 test_generate_app_parses_complex_docker_run_flags() {
   local output="$TMP_DIR/generated-run"
 
-  bash "$ROOT_DIR/skills/scripts/generate-app.sh" \
+  bash "$SCRIPT_DIR/generate-app.sh" \
     --app-key docker-run-demo \
     --name DockerRunDemo \
     --version 1.2.3 \
@@ -299,7 +299,7 @@ networks:
     external: true
 YAML
 
-  if bash "$ROOT_DIR/skills/scripts/validate-app.sh" "$app" >/tmp/validate_bad_port.out 2>&1; then
+  if bash "$SCRIPT_DIR/validate-app.sh" "$app" >/tmp/validate_bad_port.out 2>&1; then
     fail "validator should reject undefined port variable"
   fi
   assert_contains /tmp/validate_bad_port.out "未在版本 data.yml 中定义"
@@ -340,7 +340,7 @@ networks:
     external: true
 YAML
 
-  if bash "$ROOT_DIR/skills/scripts/validate-app.sh" "$app" >/tmp/validate_bad_latest.out 2>&1; then
+  if bash "$SCRIPT_DIR/validate-app.sh" "$app" >/tmp/validate_bad_latest.out 2>&1; then
     fail "validator should reject latest directory with concrete tag"
   fi
   assert_contains /tmp/validate_bad_latest.out "latest 目录"
@@ -381,7 +381,7 @@ networks:
     external: true
 YAML
 
-  bash "$ROOT_DIR/skills/scripts/validate-app.sh" "$app" >/tmp/validate_v_prefix.out 2>&1
+  bash "$SCRIPT_DIR/validate-app.sh" "$app" >/tmp/validate_v_prefix.out 2>&1
   if grep -q "未检测到与目录名一致的镜像 tag" /tmp/validate_v_prefix.out; then
     cat /tmp/validate_v_prefix.out >&2
     fail "validator should accept v-prefixed tag for version directory"
@@ -389,7 +389,7 @@ YAML
 }
 
 test_validate_app_detects_named_version_directory() {
-  local app="$TMP_DIR/named-version/apps/demo-app"
+  local app="$TMP_DIR/my packages/demo-app"
   mkdir -p "$app/chromium-bundled-2026-07-06"
   printf 'png' > "$app/logo.png"
   cat > "$app/data.yml" <<'YAML'
@@ -423,7 +423,7 @@ networks:
     external: true
 YAML
 
-  bash "$ROOT_DIR/skills/scripts/validate-app.sh" "$app" >/tmp/validate_named_version.out 2>&1
+  bash "$SCRIPT_DIR/validate-app.sh" "$app" >/tmp/validate_named_version.out 2>&1
   assert_contains /tmp/validate_named_version.out "检查版本目录: chromium-bundled-2026-07-06"
   if grep -q "未找到版本目录" /tmp/validate_named_version.out; then
     cat /tmp/validate_named_version.out >&2
@@ -443,6 +443,6 @@ run_test "generate app complex docker run flags" test_generate_app_parses_comple
 run_test "validate undefined port variable" test_validate_app_rejects_undefined_port_variable
 run_test "validate latest image tag" test_validate_app_rejects_latest_wrong_tag
 run_test "validate v-prefixed version tag" test_validate_app_accepts_v_prefixed_version_tag
-run_test "validate named version directory" test_validate_app_detects_named_version_directory
+run_test "validate named version inside output path with spaces" test_validate_app_detects_named_version_directory
 
 echo "All skills script tests passed."

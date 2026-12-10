@@ -51,7 +51,7 @@ ${YELLOW}选项:${NC}
              skip: 跳过图标下载
              cache-only: 只使用缓存，不访问网络
   --cache-dir <目录>
-             图标缓存目录（默认: skills/.cache/icons）
+             图标缓存目录（默认: 此 Skill 目录下的 .cache/icons）
   --url <URL> 从指定 URL 下载图标
 
 ${YELLOW}图标源优先级:${NC}
