@@ -99,6 +99,20 @@ docker run -d --name=nginx -p 80:80 nginx:latest
 - `README_en.md` - 英文文档
 - `logo.png` - 应用图标
 
+#### 🛠️ 使用 1Panel-DevOps 管理面板
+
+1Panel-DevOps 通过 1Panel 官方 API 管理已部署的面板。你可以查看节点负载、升级已安装的应用，或根据执行记录排查备份失败的原因。管理多个面板时，可以为每个连接命名，例如“测试”和“生产”。
+
+安装 `1panel-devops` 并配置面板地址和 API Key 后，就可以按名称指定操作目标。地址和密钥可以来自配置文件、环境变量或已有文件。[安装与连接配置](./skills/1panel-devops/README.md#连接配置)
+
+以 Pi 为例，每行是一条独立请求：
+
+```text
+/skill:1panel-devops 检查测试面板的连接，列出已验证的读取权限。
+/skill:1panel-devops 将测试面板上的 aihot-test 升级到最新可用版本，完成后核对版本和运行状态。
+/skill:1panel-devops 查看生产面板昨晚的数据库备份任务，找出失败的执行记录并说明原因。
+```
+
 ### 📱 应用列表
 
 以下是当前在本仓库中提供的应用列表及其版本信息，**点击应用名称可查看应用详细介绍文档**
