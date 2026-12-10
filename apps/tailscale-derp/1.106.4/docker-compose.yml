@@ -13,7 +13,7 @@ services:
     networks:
       - 1panel-network
     restart: always
-    command: tailscaled --tun=userspace-networking --socks5-server=localhost:1055
+    command: tailscaled --statedir=/data --tun=userspace-networking --socks5-server=localhost:1055
     labels:
       createdBy: "Apps"
 
