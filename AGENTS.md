@@ -10,7 +10,7 @@ Top-level files:
 
 - `data.yaml`: app store metadata and category/tag definitions.
 - `apps/<app-key>/`: one app package per directory.
-- `skills/`: independently installable skills. `1panel-app-builder/` packages local apps.
+- `skills/`: independently installable skills. `1panel-app-builder/` packages local apps. `1panel-devops/` manages deployed panels through their API.
 - `update/`: update-detection and README-version sync scripts.
 
 ## App Package Layout

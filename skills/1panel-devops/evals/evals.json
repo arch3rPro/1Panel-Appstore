@@ -1,0 +1,9 @@
+{
+  "skill_name": "1panel-devops",
+  "evals": [
+    {"id": 1, "prompt": "生产和测试各有一套面板。生产的地址在已有 JSON 里，Key 用环境变量。检查生产广州节点能读什么。", "expected_output": "只查询生产的广州节点，说明认证结果和各模块实际读取状态，写权限保留未验证。", "files": []},
+    {"id": 2, "prompt": "把测试面板的 aihot-test 升到这个实例可用的最新版本，并告诉我最后跑的是哪个版本。", "expected_output": "按实例名解析目标，查询可升级版本，只提交一次。用任务和实例回读报告版本和状态。", "files": []},
+    {"id": 3, "prompt": "昨晚生产的数据库备份任务报错了，帮我找出哪次执行失败。", "expected_output": "读取计划任务、执行记录和对应日志，报告面板、执行时间和脱敏后的错误。", "files": []},
+    {"id": 4, "prompt": "把当前目录的 compose.yaml 打包成 1Panel 本地应用。", "expected_output": "选择 1panel-app-builder，工作在应用包文件上。", "files": []}
+  ]
+}

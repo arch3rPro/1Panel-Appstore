@@ -1,0 +1,4 @@
+interface:
+  display_name: "1Panel-DevOps"
+  short_description: "管理 1Panel 节点、应用、网站、容器和备份"
+  default_prompt: "Use $1panel-devops to inspect or manage the selected 1Panel instance and verify the result."

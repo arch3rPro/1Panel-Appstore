@@ -62,6 +62,7 @@ echo "应用商店数据已更新"
 ```
 skills/
 ├── README.md                 # Skill 索引与安装方式
+├── 1panel-devops/            # 面板连接、巡检与运维（见目录内 README.md）
 └── 1panel-app-builder/
     ├── SKILL.md              # 技能定义
     ├── README.md             # 使用文档
