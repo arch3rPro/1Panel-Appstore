@@ -1,0 +1,28 @@
+name: LoopForge
+tags:
+  - AI
+  - DevTool
+title: 带人工审批的编程 Agent 交付工作台
+description: LoopForge 将编程 Agent、脚本和人工审批组合成可复用的软件交付流程。
+additionalProperties:
+  key: loopforge
+  name: LoopForge
+  tags:
+    - AI
+    - DevTool
+  shortDescZh: 在独立工作区中编排编程 Agent、测试和人工审批
+  shortDescEn: Coordinate coding agents, tests and human approvals in isolated workspaces
+  description:
+    zh: 腾讯开源的自托管团队工作台，支持对话工作区、可视化 LOOP、人工验收、运行记录和 Git 仓库交付。
+    en: A self-hosted team workbench from Tencent with conversational workspaces, reusable delivery workflows, approval gates and Git integration.
+  type: website
+  crossVersionUpdate: false
+  limit: 0
+  recommend: 0
+  website: https://loopforge.cn
+  github: https://github.com/Tencent/LoopForge
+  document: https://github.com/Tencent/LoopForge/blob/v0.4.5/docs/deployment.md
+  architectures:
+    - amd64
+    - arm64
+  memoryRequired: 4096

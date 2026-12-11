@@ -1,0 +1,70 @@
+additionalProperties:
+  formFields:
+    - envKey: PANEL_APP_PORT_HTTP
+      labelZh: Web 端口
+      labelEn: Web port
+      label:
+        zh: Web 端口
+        en: Web port
+      type: number
+      default: 18090
+      rule: paramPort
+      required: true
+      edit: true
+    - envKey: WORKSPACE_ROOT
+      labelZh: 工作区父目录（宿主机绝对路径）
+      labelEn: Workspace parent directory (absolute host path)
+      label:
+        zh: 工作区父目录（宿主机绝对路径）
+        en: Workspace parent directory (absolute host path)
+      type: text
+      default: /opt/loopforge-workspaces
+      required: true
+      edit: false
+    - envKey: DB_PASSWORD
+      labelZh: LoopForge 数据库密码
+      labelEn: LoopForge database password
+      label:
+        zh: LoopForge 数据库密码
+        en: LoopForge database password
+      type: password
+      default: ''
+      random: true
+      required: true
+      edit: false
+    - envKey: DB_ROOT_PASSWORD
+      labelZh: MySQL 管理员密码
+      labelEn: MySQL root password
+      label:
+        zh: MySQL 管理员密码
+        en: MySQL root password
+      type: password
+      default: ''
+      random: true
+      required: true
+      edit: false
+    - envKey: ALLOW_SIGNUP
+      labelZh: 允许注册账号
+      labelEn: Allow account registration
+      label:
+        zh: 允许注册账号
+        en: Allow account registration
+      type: select
+      default: 'true'
+      values:
+        - label: 'true'
+          value: 'true'
+        - label: 'false'
+          value: 'false'
+      required: true
+      edit: true
+    - envKey: PUBLIC_URL
+      labelZh: 对外访问地址（可选）
+      labelEn: Public URL (optional)
+      label:
+        zh: 对外访问地址（可选）
+        en: Public URL (optional)
+      type: text
+      default: ''
+      required: false
+      edit: true

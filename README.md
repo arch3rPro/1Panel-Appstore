@@ -1811,6 +1811,18 @@ AI驱动的开源代码知识库与文档协作平台，支持多模型、多数
 <kbd>0.14.3</kbd> • [官网链接](https://github.com/multica-ai/multica)
 
 </td>
+<td width="33%" align="center">
+
+<a href="./apps/loopforge/README.md">
+<img src="./apps/loopforge/logo.png" width="60" height="60" alt="LoopForge">
+<br><b>LoopForge</b>
+</a>
+
+🤖 编排编程 Agent、测试脚本和人工审批的团队工作台
+
+<kbd>0.4.5</kbd> • [官网链接](https://github.com/Tencent/LoopForge)
+
+</td>
 </tr>
 </table>
 
