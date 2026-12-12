@@ -25,7 +25,6 @@ services:
       AGENTFLOW_PLATFORM_MCP_URL: http://platform:8080
       AGENTFLOW_CONVERSATION_DOCKER_NETWORK: ${CONTAINER_NAME}-sandbox
       AGENTFLOW_DOCKER_NETWORK: ${CONTAINER_NAME}-sandbox
-      AGENTFLOW_ISOLATED_IMAGE: ghcr.io/tencent/loopforge:0.4.5
       AGENTFLOW_RUNNER_BINARY: /app/bin/agentflow-runner-{os}-{arch}
       AGENTFLOW_GATE_MCP_BINARY: /app/bin/agentflow-gate-mcp-{os}-{arch}
     volumes:

@@ -33,6 +33,11 @@ def instance_keys(path):
 
 
 if __name__ == '__main__':
+    # Official release images embed their Git tag, including the leading v.
+    version = os.environ.get('LOOPFORGE_RELEASE_VERSION', '').removeprefix('v')
+    if not version:
+        sys.exit('Missing LOOPFORGE_RELEASE_VERSION. Use the official LoopForge release image.')
+    os.environ['AGENTFLOW_ISOLATED_IMAGE'] = f'ghcr.io/tencent/loopforge:{version}'
     os.environ.update(instance_keys(Path('/data/instance-keys.json')))
     Path(os.environ['HOME']).mkdir(parents=True, exist_ok=True)
     (Path(os.environ['HOME']).parent / 'workspaces').mkdir(parents=True, exist_ok=True)

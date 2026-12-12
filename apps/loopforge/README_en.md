@@ -20,6 +20,6 @@ Tencent's self-hosted workbench for coding agents. Use Main Bot in a project wor
 
 MySQL is available on the instance network. The one-shot `artifact-migration` runs after MySQL is healthy, before the platform creates its schema. The one-shot `catalog-setup` runs after the platform is healthy and installs the observability columns, starter workflows and welcome project. Both containers exit on completion. Check their logs for errors.
 
-Back up the database, platform data, workspaces and `.env` together. Include the external workspace directory separately in your backups. Review platform and sandbox image tags, migrations and seeds together for each release. For migration from an older native installation, follow the corresponding upstream migration steps. [Changelog](https://github.com/Tencent/LoopForge/blob/v0.4.5/CHANGELOG.md)
+Back up the database, platform data, workspaces and `.env` together. Include the external workspace directory separately in your backups. The default sandbox follows the official platform image version automatically. Review the target release’s migration instructions before upgrading. For migration from an older native installation, follow the corresponding upstream migration steps. [Changelog](https://github.com/Tencent/LoopForge/blob/v0.4.5/CHANGELOG.md)
 
 LoopForge, the bundled SQL and the icon are from Tencent/LoopForge. See `LICENSE` and `THIRD_PARTY_NOTICES.md` in this directory. Operators are responsible for assessing third-party images and updates.

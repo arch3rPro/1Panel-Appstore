@@ -20,6 +20,6 @@
 
 数据库只在实例网络内提供服务。`artifact-migration` 等待 MySQL 就绪后执行版本迁移，平台随后建表；`catalog-setup` 等待平台健康后补充观测列并导入上游流程模板和体验项目。这两个容器正常完成后会退出，可从容器日志查看结果。
 
-备份时请一并覆盖数据库、平台目录、工作区和 `.env`。工作区位于安装目录外时，需要另外备份。升级按正式版人工维护，平台镜像、默认沙箱镜像、迁移 SQL 和模板需成套核对。此包面向新装平台；从早期原生安装迁移请先核对上游对应版本的迁移步骤。[版本记录](https://github.com/Tencent/LoopForge/blob/v0.4.5/CHANGELOG.md)
+备份时请一并覆盖数据库、平台目录、工作区和 `.env`。工作区位于安装目录外时，需要另外备份。默认沙箱自动使用与平台相同的官方镜像版本。升级前请查看目标版本的迁移说明。此包面向新装平台；从早期原生安装迁移请先核对上游对应版本的迁移步骤。[版本记录](https://github.com/Tencent/LoopForge/blob/v0.4.5/CHANGELOG.md)
 
 LoopForge 和随包的 SQL、图标来源于 Tencent/LoopForge，许可证和第三方声明见本目录的 `LICENSE`、`THIRD_PARTY_NOTICES.md`。部署方自行评估所用第三方镜像及其更新。
