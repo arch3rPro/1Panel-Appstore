@@ -18,7 +18,7 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
-    image: samanhappy/mcphub:1.3.10
+    image: samanhappy/mcphub:1.3.13
     labels:
       createdBy: "Apps"
   postgres:
