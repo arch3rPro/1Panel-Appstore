@@ -1,7 +1,7 @@
 services:
   keepassxc:
     container_name: ${CONTAINER_NAME}
-    image: linuxserver/keepassxc:2.7.12
+    image: linuxserver/keepassxc:2.8.0
     restart: always
     networks:
       - 1panel-network
