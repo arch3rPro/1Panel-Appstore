@@ -434,7 +434,7 @@ docker run -d --name=nginx -p 80:80 nginx:latest
 
 🍥 AI API 网关平台，支持订阅配额分发、API Key 管理、计费和负载均衡
 
-<kbd>0.2.30</kbd> • [官网链接](https://sub2api.org)
+<kbd>0.2.32</kbd> • [官网链接](https://sub2api.org)
 
 </td>
 <td width="33%" align="center">
