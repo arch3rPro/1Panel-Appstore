@@ -10,7 +10,7 @@ services:
       - "${DATA_PATH}:/etc/searxng"
     environment:
       - BASE_URL=${SEARXNG_EXTERNAL_URL}
-    image: searxng/searxng:2026.12.23-83df62b08
+    image: searxng/searxng:2026.12.25-9d6818d9a
     labels:
       createdBy: "Apps"
 networks:
