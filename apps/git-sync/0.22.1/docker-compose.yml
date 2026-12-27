@@ -1,6 +1,6 @@
 services:
   git-sync:
-    image: ghcr.io/akashrajpurohit/git-sync:v0.21.0
+    image: ghcr.io/akashrajpurohit/git-sync:v0.22.1
     container_name: ${CONTAINER_NAME}
     environment:
       - PUID=${PUID}
