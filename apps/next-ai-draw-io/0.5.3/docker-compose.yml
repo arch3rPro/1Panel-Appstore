@@ -1,6 +1,6 @@
 services:
   next-ai-draw-io:
-    image: ghcr.io/dayuanjiang/next-ai-draw-io:0.5.2
+    image: ghcr.io/dayuanjiang/next-ai-draw-io:0.5.3
     ports:
       - ${PANEL_APP_PORT_HTTP}:3000
     depends_on:
