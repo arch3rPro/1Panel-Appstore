@@ -1,0 +1,65 @@
+additionalProperties:
+  formFields:
+    - default: 7720
+      edit: true
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: HTTP Port
+      labelZh: HTTP 端口
+      label:
+        en: HTTP Port
+        zh: HTTP 端口
+        zh-Hant: HTTP 埠
+        ja: HTTP ポート
+        ko: HTTP 포트
+        ru: HTTP-порт
+        ms: Port HTTP
+        pt-br: Porta HTTP
+        tr: HTTP Bağlantı Noktası
+        es-es: Puerto HTTP
+        fa: درگاه HTTP
+        lo: ພອດ HTTP
+      rule: paramPort
+      required: true
+      type: number
+    - default: vestigo
+      edit: true
+      envKey: VESTIGO_PASSWORD
+      labelEn: Password
+      labelZh: 登录密码
+      label:
+        en: Password
+        zh: 登录密码
+        zh-Hant: 登入密碼
+        ja: パスワード
+        ko: 비밀번호
+        ru: Пароль
+        ms: Kata laluan
+        pt-br: Senha
+        tr: Parola
+        es-es: Contraseña
+        fa: گذرواژه
+        lo: ລະຫັດຜ່ານ
+      random: true
+      rule: paramComplexity
+      required: true
+      type: password
+    - default: UTC
+      edit: true
+      envKey: TZ
+      labelEn: Timezone
+      labelZh: 时区
+      label:
+        en: Timezone
+        zh: 时区
+        zh-Hant: 時區
+        ja: タイムゾーン
+        ko: 시간대
+        ru: Часовой пояс
+        ms: Zon waktu
+        pt-br: Fuso horário
+        tr: Saat dilimi
+        es-es: Zona horaria
+        fa: منطقه زمانی
+        lo: ເຂດເວລາ
+      required: true
+      type: text

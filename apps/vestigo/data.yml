@@ -1,0 +1,34 @@
+name: Vestigo
+tags:
+  - 休闲游戏
+title: 自托管的游戏时长与成就追踪器
+description: 自托管的游戏时长与成就追踪器
+additionalProperties:
+  key: vestigo
+  name: Vestigo
+  tags:
+    - Game
+  shortDescZh: 自托管的游戏时长与成就追踪器
+  shortDescEn: Self-hosted tracker for play time and achievements
+  description:
+    en: "A self-hosted game tracker for play time, sessions and achievements from Steam, Xbox, PlayStation, Nintendo and more"
+    zh: "自托管游戏追踪器，汇总 Steam、Xbox、PlayStation、Nintendo 等平台的游戏时长、游玩记录和成就"
+    zh-Hant: "自託管遊戲追蹤器，彙整 Steam、Xbox、PlayStation、Nintendo 等平台的遊戲時數、遊玩紀錄和成就"
+    ja: "Steam、Xbox、PlayStation、Nintendo などのプレイ時間、セッション、実績をまとめるセルフホスト型ゲームトラッカー"
+    ko: "Steam, Xbox, PlayStation, Nintendo 등의 플레이 시간, 세션, 도전 과제를 모아 보여주는 자체 호스팅 게임 추적기"
+    ru: "Самостоятельно размещаемый игровой трекер: время игры, сессии и достижения из Steam, Xbox, PlayStation, Nintendo и других"
+    ms: "Penjejak permainan hos kendiri untuk masa bermain, sesi dan pencapaian daripada Steam, Xbox, PlayStation, Nintendo dan lain-lain"
+    pt-br: "Rastreador de jogos auto-hospedado com tempo de jogo, sessões e conquistas do Steam, Xbox, PlayStation, Nintendo e outros"
+    tr: "Steam, Xbox, PlayStation, Nintendo ve diğerlerinden oyun süresi, oturum ve başarımları toplayan, kendi sunucunuzda çalışan oyun takipçisi"
+    es-es: "Rastreador de juegos autoalojado con tiempo de juego, sesiones y logros de Steam, Xbox, PlayStation, Nintendo y más"
+    fa: "ردیاب بازی خودمیزبان برای زمان بازی، نشست‌ها و دستاوردهای Steam، Xbox، PlayStation، Nintendo و دیگر سرویس‌ها"
+    lo: "ຕົວຕິດຕາມເກມທີ່ໂຮສເອງ ສຳລັບເວລາຫຼິ້ນ, ເຊດຊັນ ແລະ ຄວາມສຳເລັດຈາກ Steam, Xbox, PlayStation, Nintendo ແລະ ອື່ນໆ"
+  type: website
+  crossVersionUpdate: true
+  limit: 0
+  website: https://github.com/cmgfender/playtracker
+  github: https://github.com/cmgfender/playtracker
+  document: https://github.com/cmgfender/playtracker#readme
+  architectures:
+    - amd64
+    - arm64
