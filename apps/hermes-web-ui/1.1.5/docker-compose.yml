@@ -20,7 +20,7 @@ services:
       createdBy: "Apps"
   hermes-webui:
     container_name: ${CONTAINER_NAME}
-    image: ekkoye8888/hermes-web-ui:v1.1.0
+    image: ekkoye8888/hermes-web-ui:v1.1.5
     entrypoint: ["node", "dist/server/index.js"]
     restart: always
     networks:
