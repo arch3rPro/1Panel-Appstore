@@ -1,6 +1,6 @@
 services:
   prompt-optimizer:
-    image: linshen/prompt-optimizer:2.19.5
+    image: linshen/prompt-optimizer:2.20.0-beta.2
     container_name: ${CONTAINER_NAME}
     restart: always
     ports:
